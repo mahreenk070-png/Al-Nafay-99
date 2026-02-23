@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Al Nafay 99 – Building Tomorrow</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blue-deep:   #0a1628;
+      --blue-mid:    #0d2347;
+      --blue-bright: #1a56db;
+      --gold:        #c9a84c;
+      --white:       #ffffff;
+      --off-white:   #f4f7ff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--blue-deep);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: rgba(10,22,40,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,168,76,0.25);
+      padding: 18px 0;
+      position: sticky; top: 0; z-index: 999;
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold) !important;
+      letter-spacing: 1px;
+    }
+    .navbar-brand span { color: var(--white); }
+    .nav-link {
+      color: rgba(255,255,255,0.8) !important;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color .25s;
+    }
+    .nav-link:hover { color: var(--gold) !important; }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--blue-deep) !important;
+      padding: 8px 22px !important;
+      border-radius: 4px;
+      font-weight: 700 !important;
+      transition: opacity .25s;
+    }
+    .nav-cta:hover { opacity: .85; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh;
+      background:
+        linear-gradient(135deg, rgba(10,22,40,0.95) 40%, rgba(26,86,219,0.18)),
+        url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(26,86,219,0.15), transparent 60%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--blue-deep);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.12;
+      margin-bottom: 22px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 520px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+    .btn-primary-gold {
+      background: var(--gold);
+      color: var(--blue-deep);
+      font-weight: 700;
+      padding: 14px 36px;
+      border-radius: 4px;
+      border: none;
+      font-size: 1rem;
+      letter-spacing: .5px;
+      transition: transform .2s, box-shadow .2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(201,168,76,0.4);
+      color: var(--blue-deep);
+    }
+    .btn-outline-white {
+      border: 2px solid rgba(255,255,255,0.5);
+      color: var(--white);
+      padding: 12px 32px;
+      border-radius: 4px;
+      font-weight: 500;
+      background: transparent;
+      transition: border-color .2s, background .2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-outline-white:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+    }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: var(--blue-mid);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 40px 0;
+    }
+    .stat-item { text-align: center; }
+    .stat-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      color: var(--gold);
+    }
+    .stat-item p {
+      color: rgba(255,255,255,0.6);
+      font-size: .9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── SECTION TITLE ── */
+    .sec-label {
+      font-size: .72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      line-height: 1.2;
+    }
+
+    /* ── WHITE CARDS ── */
+    .white-card {
+      background: var(--white);
+      color: var(--blue-deep);
+      border-radius: 12px;
+      padding: 36px 32px;
+      height: 100%;
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .white-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--blue-bright));
+    }
+    .white-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .white-card .icon {
+      font-size: 2.4rem;
+      margin-bottom: 18px;
+    }
+    .white-card h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--blue-deep);
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+    .white-card p { color: #4a5568; font-size: .95rem; line-height: 1.7; }
+
+    /* ── SOCIETY SECTION ── */
+    .society-section {
+      background: linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
+      padding: 100px 0;
+      position: relative;
+    }
+    .society-img-wrapper {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    .society-img-wrapper img { width: 100%; display: block; }
+    .society-badge {
+      position: absolute;
+      bottom: 24px; right: 24px;
+      background: var(--gold);
+      color: var(--blue-deep);
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+    .feature-list { list-style: none; padding: 0; margin-top: 28px; }
+    .feature-list li {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.85);
+    }
+    .feature-list li .dot {
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    /* ── PROJECTS ── */
+    .project-card {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+    .project-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+    .project-card:hover img { transform: scale(1.07); }
+    .project-card .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,22,40,0.95), transparent 55%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+    .project-card .tag {
+      font-size: .72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .project-card h5 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+    }
+
+    /* ── TESTIMONIAL ── */
+    .testimonial-card {
+      background: var(--white);
+      color: var(--blue-deep);
+      border-radius: 14px;
+      padding: 36px 30px;
+      height: 100%;
+    }
+    .testimonial-card .stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 16px; }
+    .testimonial-card p { color: #374151; line-height: 1.75; font-size: .97rem; margin-bottom: 24px; }
+    .testimonial-card .client { display: flex; align-items: center; gap: 14px; }
+    .testimonial-card .avatar {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--blue-mid), var(--blue-bright));
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .testimonial-card .name { font-weight: 700; color: var(--blue-deep); }
+    .testimonial-card .role { font-size: .85rem; color: #6b7280; }
+
+    /* ── CONTACT ── */
+    .contact-section { background: var(--blue-mid); padding: 100px 0; }
+    .contact-form-wrapper {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 50px 44px;
+    }
+    .contact-form-wrapper h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--blue-deep);
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+    .contact-form-wrapper .sub { color: #6b7280; margin-bottom: 32px; }
+    .form-control {
+      border: 1.5px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 13px 16px;
+      font-size: .97rem;
+      color: var(--blue-deep);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-control:focus {
+      border-color: var(--blue-bright);
+      box-shadow: 0 0 0 4px rgba(26,86,219,0.12);
+      outline: none;
+    }
+    .form-label { font-weight: 500; color: var(--blue-deep); margin-bottom: 6px; }
+    .btn-submit {
+      background: var(--blue-bright);
+      color: var(--white);
+      border: none;
+      padding: 14px 40px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      width: 100%;
+      transition: background .2s, transform .2s;
+    }
+    .btn-submit:hover { background: #1446b8; transform: translateY(-2px); }
+
+    .contact-info { padding-top: 20px; }
+    .info-item { display: flex; gap: 16px; margin-bottom: 32px; align-items: flex-start; }
+    .info-icon {
+      width: 48px; height: 48px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 10px;
+      display: grid; place-items: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .info-text strong { display: block; color: var(--white); font-weight: 600; margin-bottom: 4px; }
+    .info-text span { color: rgba(255,255,255,0.6); font-size: .92rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--blue-deep);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      padding: 60px 0 30px;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+    }
+    .footer-brand span { color: var(--white); }
+    footer p { color: rgba(255,255,255,0.5); font-size: .9rem; line-height: 1.7; }
+    .footer-links { list-style: none; padding: 0; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: .92rem; transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-heading { color: var(--gold); font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; margin-bottom: 20px; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 50px; padding-top: 24px; color: rgba(255,255,255,0.35); font-size: .85rem; }
+
+    /* ── SECTION PADDING ── */
+    section { padding: 100px 0; }
+
+    /* ── SCROLL ANIMATION ── */
+    .fade-up { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">Al Nafay <span>99</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 mt-3 mt-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#society">Housing Society</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+        <li class="nav-item ms-lg-3"><a class="nav-link nav-cta" href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="container py-5">
+    <div class="row">
+      <div class="col-lg-7">
+        <div class="hero-badge">Est. Since 1999</div>
+        <h1>Building <em>Dreams,</em><br>Shaping Skylines</h1>
+        <p>Al Nafay 99 Construction Company — delivering landmark residential and commercial excellence across Pakistan, with our flagship Al Nafay Housing Society setting new standards in modern living.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#society" class="btn-primary-gold">Explore Housing Society</a>
+          <a href="#projects" class="btn-outline-white">View Projects</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-md-3 stat-item fade-up">
+        <h3>25+</h3>
+        <p>Years of Excellence</p>
+      </div>
+      <div class="col-6 col-md-3 stat-item fade-up">
+        <h3>500+</h3>
+        <p>Homes Delivered</p>
+      </div>
+      <div class="col-6 col-md-3 stat-item fade-up">
+        <h3>12</h3>
+        <p>Major Projects</p>
+      </div>
+      <div class="col-6 col-md-3 stat-item fade-up">
+        <h3>98%</h3>
+        <p>Client Satisfaction</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT / SERVICES -->
+<section id="about">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <p class="sec-label">What We Do</p>
+      <h2 class="sec-title">Comprehensive Construction<br>Solutions</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 fade-up">
+        <div class="white-card">
+          <div class="icon">🏗️</div>
+          <h4>Residential Construction</h4>
+          <p>Custom homes and villas built to the highest engineering and design standards, tailored to your vision.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-up">
+        <div class="white-card">
+          <div class="icon">🏢</div>
+          <h4>Commercial Buildings</h4>
+          <p>Office towers, plazas, and retail spaces engineered for efficiency, prestige, and long-term value.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-up">
+        <div class="white-card">
+          <div class="icon">🏘️</div>
+          <h4>Housing Society Dev</h4>
+          <p>Master-planned communities with all amenities — parks, roads, utilities — designed for modern families.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 fade-up">
+        <div class="white-card">
+          <div class="icon">📐</div>
+          <h4>Design & Architecture</h4>
+          <p>In-house architects and designers delivering innovative blueprints that blend aesthetics with function.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOUSING SOCIETY -->
+<section class="society-section" id="society">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 fade-up">
+        <div class="society-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80" alt="Al Nafay Housing Society"/>
+          <div class="society-badge">Al Nafay<br>Housing Society</div>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-up">
+        <p class="sec-label">Our Flagship Development</p>
+        <h2 class="sec-title">A Community Built<br>for the Future</h2>
+        <p style="color:rgba(255,255,255,0.7); margin-top:16px; line-height:1.8;">
+          Al Nafay Housing Society is our proudest achievement — a fully planned, self-sustaining residential community offering secure, comfortable, and luxurious living at accessible prices.
+        </p>
+        <ul class="feature-list">
+          <li><span class="dot"></span><span>Gated community with 24/7 security and CCTV surveillance</span></li>
+          <li><span class="dot"></span><span>Wide carpeted roads, underground utilities & green belts</span></li>
+          <li><span class="dot"></span><span>Mosques, schools, commercial zones within the society</span></li>
+          <li><span class="dot"></span><span>Parks, playgrounds & jogging tracks for every resident</span></li>
+          <li><span class="dot"></span><span>Affordable plot sizes from 5 Marla to 1 Kanal</span></li>
+        </ul>
+        <a href="#contact" class="btn-primary-gold mt-4" style="display:inline-block;">Book a Site Visit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <p class="sec-label">Portfolio</p>
+      <h2 class="sec-title">Our Landmark Projects</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" alt="Project 1"/>
+          <div class="overlay">
+            <span class="tag">Residential</span>
+            <h5>Al Nafay Heights</h5>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80" alt="Project 2"/>
+          <div class="overlay">
+            <span class="tag">Commercial</span>
+            <h5>Nafay Business Hub</h5>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="project-card">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Project 3"/>
+          <div class="overlay">
+            <span class="tag">Housing Society</span>
+            <h5>Al Nafay Phase II</h5>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="background:var(--blue-mid); padding:100px 0;">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <p class="sec-label">Client Stories</p>
+      <h2 class="sec-title">What Our Clients Say</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 fade-up">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Al Nafay 99 turned our dream home into reality. From foundation to finishing, their attention to detail and professionalism was unmatched. We are beyond satisfied."</p>
+          <div class="client">
+            <div class="avatar">AK</div>
+            <div>
+              <div class="name">Ahmed Khan</div>
+              <div class="role">Homeowner, Al Nafay Society</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"We invested in a plot in their housing society and couldn't be happier. The infrastructure, security, and overall environment exceed what we expected at this price point."</p>
+          <div class="client">
+            <div class="avatar">SB</div>
+            <div>
+              <div class="name">Sara Baig</div>
+              <div class="role">Plot Investor</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"They constructed our commercial plaza on time and on budget. The build quality is outstanding. Al Nafay 99 will be our partner for all future projects."</p>
+          <div class="client">
+            <div class="avatar">TR</div>
+            <div>
+              <div class="name">Tariq Rehman</div>
+              <div class="role">Commercial Client</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-6 fade-up">
+        <div class="contact-form-wrapper">
+          <h3>Get in Touch</h3>
+          <p class="sub">Fill out the form and our team will get back to you within 24 hours.</p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" placeholder="Your name"/>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" placeholder="+92 300 0000000"/>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-control" placeholder="you@example.com"/>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Subject</label>
+              <select class="form-control">
+                <option>Housing Society Inquiry</option>
+                <option>Construction Project</option>
+                <option>Plot Booking</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Message</label>
+              <textarea class="form-control" rows="4" placeholder="Tell us about your requirements..."></textarea>
+            </div>
+            <div class="col-12 mt-2">
+              <button class="btn-submit">Send Message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 contact-info fade-up">
+        <p class="sec-label">Contact Information</p>
+        <h2 class="sec-title" style="margin-bottom:40px;">We'd Love to<br>Hear From You</h2>
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <strong>Office Address</strong>
+            <span>Al Nafay 99 Main Office, Lahore, Punjab, Pakistan</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <strong>Phone Number</strong>
+            <span>+92 300 0000000 &nbsp;|&nbsp; +92 42 0000000</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">✉️</div>
+          <div class="info-text">
+            <strong>Email Address</strong>
+            <span>info@alnafay99.com</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div class="info-text">
+            <strong>Office Hours</strong>
+            <span>Mon – Sat: 9:00 AM – 6:00 PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">Al Nafay <span>99</span></div>
+        <p class="mt-3">Delivering quality construction and modern housing solutions since 1999. Building trust, one brick at a time.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">News</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Services</div>
+        <ul class="footer-links">
+          <li><a href="#">Residential</a></li>
+          <li><a href="#">Commercial</a></li>
+          <li><a href="#">Housing Society</a></li>
+          <li><a href="#">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <div class="footer-heading">Newsletter</div>
+        <p style="font-size:.9rem; margin-bottom:16px;">Get updates on new plots, projects, and offers.</p>
+        <div class="d-flex gap-2">
+          <input type="email" class="form-control" placeholder="Your email" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.15); color:#fff;"/>
+          <button class="btn-primary-gold" style="white-space:nowrap; padding:10px 20px;">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© 2025 Al Nafay 99 Construction Company. All rights reserved.</span>
+      <span>Privacy Policy &nbsp;|&nbsp; Terms of Service</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
